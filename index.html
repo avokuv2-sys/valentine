@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Be My Valentine</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffb6d9, #ff4d88);
+      font-family: Arial, Helvetica, sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Card */
+    .card {
+      background: white;
+      padding: 35px 25px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      width: 90%;
+      max-width: 400px;
+      animation: float 3s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff2e75;
+      font-size: 1.5em;
+      margin-bottom: 25px;
+      line-height: 1.4em;
+    }
+
+    .buttons {
+      margin-top: 10px;
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      padding: 12px 22px;
+      margin: 10px;
+      border: none;
+      border-radius: 20px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.25s;
+      position: absolute;
+    }
+
+    .yes {
+      background-color: #ff2e75;
+      color: white;
+      left: 25%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .yes:hover {
+      background-color: #e6005c;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .no {
+      background-color: #ddd;
+      color: #333;
+      left: 75%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Floating stickers */
+    .sticker {
+      position: absolute;
+      font-size: 22px;
+      animation: fall linear infinite;
+      z-index: 1;
+      opacity: 0.9;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>
+      Tia, i want my every valentine to be with you forever and i love you so much,<br>
+      will you be my valentine m'lady? 💖
+    </h1>
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">Yes 💘</button>
+      <button class="no" onclick="moveNo(this)">No 💔</button>
+    </div>
+  </div>
+
+  <script>
+    function sayYes() {
+      alert("YAYYY 💕 You just made me the happiest person alive!! I love you so much 💖");
+    }
+
+    function moveNo(btn) {
+      // Get current position
+      const rect = btn.getBoundingClientRect();
+
+      // Small random offset (close movement for phone)
+      const offsetX = (Math.random() * 120) - 60; // -60 to +60
+      const offsetY = (Math.random() * 120) - 60;
+
+      let newX = rect.left + offsetX;
+      let newY = rect.top + offsetY;
+
+      // Keep inside screen
+      newX = Math.max(10, Math.min(window.innerWidth - btn.offsetWidth - 10, newX));
+      newY = Math.max(10, Math.min(window.innerHeight - btn.offsetHeight - 10, newY));
+
+      btn.style.left = newX + "px";
+      btn.style.top = newY + "px";
+    }
+
+    // Floating Valentine stickers
+    const stickers = ["💖","💘","💝","💗","🌹","💕","💞"];
+
+    setInterval(() => {
+      const sticker = document.createElement("div");
+      sticker.classList.add("sticker");
+      sticker.innerHTML = stickers[Math.floor(Math.random() * stickers.length)];
+
+      sticker.style.left = Math.random() * 100 + "vw";
+      sticker.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      sticker.style.fontSize = (Math.random() * 18 + 18) + "px";
+
+      document.body.appendChild(sticker);
+
+      setTimeout(() => {
+        sticker.remove();
+      }, 6000);
+    }, 400);
+  </script>
+
+  <script>
+    // A 💖 T background floating text
+    function createAT() {
+      const at = document.createElement("div");
+      at.innerHTML = "A 💖 T";
+      at.style.position = "absolute";
+      at.style.left = Math.random() * 100 + "vw";
+      at.style.top = Math.random() * 100 + "vh";
+      at.style.fontSize = (Math.random() * 20 + 20) + "px";
+      at.style.opacity = 0.25;
+      at.style.fontWeight = "bold";
+      at.style.color = "#ff2e75";
+      at.style.pointerEvents = "none";
+      at.style.zIndex = "0";
+
+      document.body.appendChild(at);
+
+      setTimeout(() => {
+        at.remove();
+      }, 8000);
+    }
+
+    setInterval(createAT, 1200);
+  </script>
+
+</body>
+</html>
